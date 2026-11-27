@@ -15,7 +15,29 @@ skills/
   design-handoff-to-ai/         把“说不清的设计意图”翻成 AI 能读能验的输入（草图/时序、等高线高度图、实时调参）
 ```
 
-## 安装
+## 安装（让 coding agent 自己装）
+
+把下面这段整段发给 Codex / Claude Code / Cursor：
+
+```text
+目标：把这 6 个 Agent Skill 装到本机。
+仓库：https://github.com/eonpaper123/codex-frontend-skills
+
+步骤：
+1. 把仓库克隆到临时目录（不要克隆进项目仓库）。
+2. 把 skills/ 下的 6 个目录整体复制到 skills 根目录（Codex：~/.codex/skills/；Claude Code：~/.claude/skills/）。
+   六个目录必须保持同级：frontend-experience、ux-writer、frontend-to-ue、review-frontend-production、ui-walkthrough、design-handoff-to-ai
+3. 约束：只复制，不改写任何 SKILL.md；已存在同名目录先备份再覆盖；不装依赖、不改生产代码、不推送远端。
+4. 验收：列出 6 个目录并确认各有 SKILL.md；报告目标路径与总文件数；说明是否需新开会话生效。
+```
+
+一句话版：
+
+> 把 https://github.com/eonpaper123/codex-frontend-skills 里 skills/ 下的 6 个 skill 装进 ~/.codex/skills/，六个目录保持同级，只复制不改内容，装完列目录和文件数给我验收。
+
+装完新开会话生效；验收就问 agent “你现在有哪些前端相关 skill”，或直接让它“给这个页面做上线前体检”，看会不会走 `review-frontend-production`。
+
+## 安装（手动）
 
 1. 把仓库里的 `skills/*` 整体复制到 Agent 的 skills 目录：
    - Codex：`~/.codex/skills/`
